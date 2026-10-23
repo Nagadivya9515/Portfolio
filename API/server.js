@@ -1,10 +1,13 @@
 
 import express from "express";
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+
+dotenv.config()
 
 const app = express()
 
-mongoose.connect("mongodb+srv://ynagadivya36_db_user:Naga5678@cluster0.i1v24ex.mongodb.net/")
+mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("Connected"))
 .catch(()=> console.log("cannot connect"))
 
